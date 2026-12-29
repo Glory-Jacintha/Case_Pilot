@@ -55,7 +55,9 @@ type DecisionResponse = {
   action_result?: Record<string, unknown>;
 };
 
-const API_BASE_URL = "http://127.0.0.1:8000";
+const API_BASE_URL = (
+  import.meta.env.VITE_API_URL || "http://127.0.0.1:8000"
+).replace(/\/$/, "");
 
 const navItems: { id: Page; label: string; icon: string }[] = [
   { id: "dashboard", label: "Dashboard", icon: "⌂" },
@@ -152,7 +154,7 @@ function AgentApp() {
         error,
       );
       setApiError(
-        "Unable to connect to the CasePilot API. Start FastAPI on port 8000.",
+        "Unable to connect to the CasePilot API. Please check the backend connection and try again.",
       );
     } finally {
       setLoading(false);
